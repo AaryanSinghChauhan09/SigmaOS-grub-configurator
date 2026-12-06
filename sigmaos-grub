@@ -1,0 +1,86 @@
+#!/usr/bin/env bash
+# sigmaos-grub — GRUB bootloader manager for SigmaOS.
+# Regenerate grub.cfg, inspect entries, set default, update kernel params.
+# Inspired by grub-mkconfig(8), update-grub, and GRUB Customizer.
+#
+# Commands:
+#   sigmaos-grub list            Show configured menu entries
+#   sigmaos-grub regen           Run grub-mkconfig -o /boot/grub/grub.cfg
+#   sigmaos-grub default NUM     Set GRUB_DEFAULT in /etc/default/grub
+#   sigmaos-grub params STR      Set GRUB_CMDLINE_LINUX_DEFAULT
+#   sigmaos-grub timeout SEC     Set GRUB_TIMEOUT
+#   sigmaos-grub shell           Drop to grub shell info (print only)
+#   -h, --help                   Show this help
+#
+# Mutations require sudo. Exit code: 0 ok, 1 usage, 2 grub tools missing.
+
+set -u
+PROG="sigmaos-grub"
+GRUB_MKCONFIG="${SIGMAOS_GRUB_MKCONFIG:-grub-mkconfig}"
+GRUB_DEFAULT="${SIGMAOS_GRUB_DEFAULT:-/etc/default/grub}"
+GRUB_CFG="${SIGMAOS_GRUB_CFG:-/boot/grub/grub.cfg}"
+SUDO="${SIGMAOS_SUDO:-sudo}"
+
+usage() {
+    cat <<EOF
+Usage: $PROG <command> [args]
+
+  list             Show menuentries in grub.cfg
+  regen            Regenerate grub.cfg (grub-mkconfig)
+  default NUM      Set GRUB_DEFAULT (entry number/name)
+  params STR       Set GRUB_CMDLINE_LINUX_DEFAULT
+  timeout SEC      Set GRUB_TIMEOUT
+  -h, --help       Show this help
+EOF
+}
+
+have_grub() {
+    command -v "$GRUB_MKCONFIG" >/dev/null 2>&1 || {
+        echo "$PROG: grub-mkconfig not installed" >&2; return 2; }
+    [[ -f "$GRUB_DEFAULT" || -f "$GRUB_CFG" ]] || {
+        echo "$PROG: no grub config found (UEFI/systemd-boot system?)" >&2; return 2; }
+}
+
+cmd_list() {
+    have_grub || return 2
+    if [[ -f "$GRUB_CFG" ]]; then
+        { grep -E 'menuentry|submenu' "$GRUB_CFG" 2>/dev/null || \
+          $SUDO grep -E 'menuentry|submenu' "$GRUB_CFG" 2>/dev/null; } | head -30
+    else
+        echo "no grub.cfg at $GRUB_CFG"
+    fi
+}
+
+cmd_regen() {
+    have_grub || return 2
+    $SUDO "$GRUB_MKCONFIG" -o /boot/grub/grub.cfg && echo "regenerated: $GRUB_CFG"
+}
+
+set_grub_var() {
+    have_grub || return 2
+    local key="${1:-}" val="${2:-}"
+    [[ -n "$key" && -n "$val" ]] || { echo "Usage: $PROG $key VAL" >&2; return 1; }
+    [[ -f "$GRUB_DEFAULT" ]] || { echo "$PROG: $GRUB_DEFAULT missing" >&2; return 1; }
+    if grep -q "^$key=" "$GRUB_DEFAULT"; then
+        $SUDO sed -i "s|^$key=.*|$key=\"$val\"|" "$GRUB_DEFAULT"
+    else
+        echo "$key=\"$val\"" | $SUDO tee -a "$GRUB_DEFAULT" >/dev/null
+    fi
+    echo "set: $key = $val"
+    echo "note: run 'sigmaos-grub regen' to apply"
+}
+
+cmd_default() { set_grub_var GRUB_DEFAULT "${1:-}"; }
+cmd_params()  { set_grub_var GRUB_CMDLINE_LINUX_DEFAULT "${1:-}"; }
+cmd_timeout() { set_grub_var GRUB_TIMEOUT "${1:-}"; }
+
+case "${1:-list}" in
+    list)    cmd_list ;;
+    regen)   cmd_regen ;;
+    default) shift; cmd_default "$@" ;;
+    params)  shift; cmd_params "$@" ;;
+    timeout) shift; cmd_timeout "$@" ;;
+    -h|--help|help) usage; exit 0 ;;
+    "")      cmd_list ;;
+    *) echo "$PROG: unknown command: $1" >&2; usage >&2; exit 1 ;;
+esac

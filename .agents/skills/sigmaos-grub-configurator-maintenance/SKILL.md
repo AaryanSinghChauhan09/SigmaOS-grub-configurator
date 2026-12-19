@@ -1,6 +1,6 @@
 ---
 name: sigmaos-grub-configurator-maintenance
-description: Maintain SigmaOS-grub-configurator (sigmaos): GRUB bootloader manager — entries, default, cmdline params.
+description: "Maintain SigmaOS-grub-configurator (sigmaos): GRUB bootloader manager — entries, default, cmdline params."
 ---
 
 # SigmaOS-grub-configurator Maintenance & Parity Skill

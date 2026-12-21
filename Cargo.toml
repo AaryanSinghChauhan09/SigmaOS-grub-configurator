@@ -3,7 +3,7 @@ name = "sigmaos-grub-configurator"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
-description = "GRUB bootloader manager â entries, default, cmdline params."
+description = "GRUB bootloader manager — entries, default, cmdline params."
 [[bin]]
 name = "sigmaos-grub-configurator"
 path = "src/main.rs"

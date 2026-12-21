@@ -1,12 +1,12 @@
 # Changelog
 
-All notable changes to `SigmaOS-grub-configurator` are documented in this file.
-
-The format is based on Keep a Changelog, and this project adheres to
-Semantic Versioning for its component contract.
-
-## [Unreleased]
+## Unreleased
 
 ### Added
 
-- Initial SigmaOS component implementation: GRUB bootloader manager — entries, default, cmdline params.
+- replace stub with real /etc/default/grub parser, validator, atomic editor, and AAA tests (2026-12-19, `ad7c586`)
+
+### Changed
+
+- tools-sigmaos.sh: replace stub with working interconnect tool (2026-12-08, `29257bf`)
+- Initial component: SigmaOS-grub-configurator (2026-12-06, `7f48a5b`)

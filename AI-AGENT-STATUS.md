@@ -11,7 +11,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Implementation:** Rust crate — 1 source file(s), ~231 LOC + shell tool(s): `sigmaos-grub`
 - **Language:** rust · **Maturity:** Stable
 - **Tests:** `tests/` present · **CI workflows:** 1
-- **Last commit:** docs: add Debian-edition readiness section to STATUS.md (2026-12-20)
+- **Last commit:** docs: add cargo gate for Rust crate alongside shell tool (2026-12-21)
 - **Working tree:** clean
 
 ## Connection status

@@ -8,7 +8,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-grub-configurator
 - **Description:** GRUB bootloader manager — entries, default, cmdline params.
-- **Implementation:** Rust crate — 1 source file(s), ~231 LOC
+- **Implementation:** Rust crate — 1 source file(s), ~231 LOC + shell tool(s): `sigmaos-grub`
 - **Language:** rust · **Maturity:** Stable
 - **Tests:** `tests/` present · **CI workflows:** 1
 - **Last commit:** docs: add Debian-edition readiness section to STATUS.md (2026-12-20)

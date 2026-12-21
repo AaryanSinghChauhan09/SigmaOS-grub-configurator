@@ -5,6 +5,11 @@
 ```sh
 bash -n sigmaos-grub
 ./sigmaos-grub --help
+# Rust crate (src/ + Cargo.toml) — real implementation alongside the shell tool
+cargo build
+cargo test
+cargo clippy -- -D warnings
+cargo fmt --check
 ```
 
 ## Rules

@@ -11,8 +11,8 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Implementation:** Rust — 2 source file(s), ~288 LOC + 2 shell script(s), ~111 LOC + shell tool(s): `sigmaos-grub`
 - **Language:** rust · **Maturity:** Stable
 - **Tests:** `tests/` present · **CI workflows:** 1
-- **Last commit:** docs: add cargo gate for Rust crate alongside shell tool (2026-12-21)
-- **Working tree:** 1 uncommitted change(s)
+- **Last commit:** docs(skill): fill maintenance status fields from STATUS.md (2026-12-21)
+- **Working tree:** clean
 
 ## Connection status
 

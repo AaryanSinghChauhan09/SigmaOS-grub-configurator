@@ -11,7 +11,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Implementation:** Rust — 2 source file(s), ~288 LOC + 2 shell script(s), ~111 LOC + shell tool(s): `sigmaos-grub`
 - **Language:** rust · **Maturity:** Stable
 - **Tests:** `tests/` present · **CI workflows:** 1
-- **Last commit:** docs: normalize provides formatting to generator convention (2026-12-22)
+- **Last commit:** chore(manifest): backfill language field (2026-12-23)
 - **Working tree:** clean
 
 ## Connection status

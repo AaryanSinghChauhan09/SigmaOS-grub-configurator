@@ -25,7 +25,7 @@ usage() {
     cat <<EOF
 Usage: $PROG <command> [args]
 
-  list             Show menuentries in grub.cfg
+  list [--json]    Show menuentries in grub.cfg (JSON array with --json)
   regen            Regenerate grub.cfg (grub-mkconfig)
   default NUM      Set GRUB_DEFAULT (entry number/name)
   params STR       Set GRUB_CMDLINE_LINUX_DEFAULT
@@ -41,9 +41,30 @@ have_grub() {
         echo "$PROG: no grub config found (UEFI/systemd-boot system?)" >&2; return 2; }
 }
 
+json_escape() {
+    printf '%s' "$1" | sed 's/\\/\\\\/g; s/"/\\"/g'
+}
+
 cmd_list() {
     have_grub || return 2
+    local json=0
+    for a in "$@"; do [ "$a" = "--json" ] && json=1; done
+    local entries=""
     if [[ -f "$GRUB_CFG" ]]; then
+        while IFS= read -r line; do
+            [ -n "$line" ] || continue
+            local kind title
+            kind=$(echo "$line" | grep -oE 'menuentry|submenu' | head -1)
+            title=$(echo "$line" | sed -nE "s/^[^']*'([^']*)'.*/\1/p")
+            [ -z "$title" ] && title=$(echo "$line" | sed -E 's/^[[:space:]]*(menuentry|submenu)[[:space:]]+//; s/[[:space:]].*//')
+            entries="${entries:+${entries},}{\"type\":\"$(json_escape "${kind:-entry}")\",\"title\":\"$(json_escape "$title")\"}"
+        done < <({ grep -E 'menuentry|submenu' "$GRUB_CFG" 2>/dev/null || \
+          $SUDO grep -E 'menuentry|submenu' "$GRUB_CFG" 2>/dev/null; } | head -30)
+    fi
+    if [ "$json" = 1 ]; then
+        printf '{"config":"%s","entries":[%s]}\n' "$(json_escape "$GRUB_CFG")" "$entries"
+    elif [ -n "$entries" ] || [[ -f "$GRUB_CFG" ]]; then
+        # human mode: re-print raw lines for readability
         { grep -E 'menuentry|submenu' "$GRUB_CFG" 2>/dev/null || \
           $SUDO grep -E 'menuentry|submenu' "$GRUB_CFG" 2>/dev/null; } | head -30
     else
@@ -75,7 +96,7 @@ cmd_params()  { set_grub_var GRUB_CMDLINE_LINUX_DEFAULT "${1:-}"; }
 cmd_timeout() { set_grub_var GRUB_TIMEOUT "${1:-}"; }
 
 case "${1:-list}" in
-    list)    cmd_list ;;
+    list)    shift; cmd_list "$@" ;;
     regen)   cmd_regen ;;
     default) shift; cmd_default "$@" ;;
     params)  shift; cmd_params "$@" ;;

@@ -2,7 +2,7 @@
 
 - **Description:** GRUB bootloader manager — entries, default, cmdline params.
 - **Kind:** system_tool
-- **Language:** Rust · **Maturity:** Stable
+- **Language:** rust · **Maturity:** Stable
 - **Implementation:** Rust crate — 1 source file(s), ~231 non-empty LOC + shell tool(s): `sigmaos-grub`
 - **Tests:** `tests/` present
 - **Provides:** `bootloader`

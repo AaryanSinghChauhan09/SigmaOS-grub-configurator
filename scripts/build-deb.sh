@@ -89,7 +89,7 @@ Section: utils
 Priority: optional
 Depends: libc6
 Description: GRUB bootloader manager — entries, default, cmdline params.
- GRUB bootloader manager — entries, default, cmdline params.
+ SigmaOS component: GRUB bootloader manager — entries, default, cmdline params.
 CTL
 
 PKG_DESC="$(sed -n 's/^Description: //p' "${STAGE}/DEBIAN/control" | head -1)"

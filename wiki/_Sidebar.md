@@ -1,6 +1,7 @@
 ## SigmaOS-grub-configurator
 
 - [Home](Home.md)
+- [Development-Plan](Development-Plan.md) — SigmaOS-grub-configurator — Development Plan
 - [grub-configurator_Wiki](grub-configurator_Wiki.md) — SigmaOS-grub-configurator Component Wiki
 - [Regression-matrix](Regression-matrix.md) — SigmaOS-SigmaOS-grub-configurator — Regression Matrix
 - [SIGMAOS-GRUB-CONFIGURATOR_Wiki](SIGMAOS-GRUB-CONFIGURATOR_Wiki.md) — SigmaOS-SigmaOS-grub-configurator Component Wiki

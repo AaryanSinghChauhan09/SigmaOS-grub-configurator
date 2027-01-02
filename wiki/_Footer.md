@@ -1,0 +1,1 @@
+**SigmaOS-grub-configurator** · [Repository](https://github.com/AaryanSinghChauhan09/SigmaOS-grub-configurator) · [Issues](https://github.com/AaryanSinghChauhan09/SigmaOS-grub-configurator/issues) · [SigmaOS Wiki](https://github.com/AaryanSinghChauhan09/SigmaOS/wiki)
